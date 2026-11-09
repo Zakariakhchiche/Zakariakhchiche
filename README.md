@@ -83,6 +83,8 @@ Article : [3 bugs silencieux dans un framework d'agents IA open source](https://
 
 Article : [3 bugs silencieux dans les bibliothèques Python de Mistral AI](https://medium.com/@ZKHCHICHE/3-bugs-silencieux-dans-les-biblioth%C3%A8ques-python-de-mistral-ai-72d061df6aa7) (FR) · [Three silent bugs in Mistral AI's Python libraries](https://dev.to/zakaria_khchiche_490919ed/three-silent-bugs-in-mistral-ais-python-libraries-1gf) (EN)
 
+**Nace.AI · Drex** (modèles de décision open source) : le score de confiance des questions `score` n'était pas calculé de la même façon selon le runtime de Drex Max (0,48 ou 0,83 pour les mêmes probabilités), et une échelle à un seul niveau provoquait une division par zéro → [issue #16](https://github.com/nace-ai/drex-decision-models/issues/16) · [PR #17](https://github.com/nace-ai/drex-decision-models/pull/17) proposée, en attente de revue
+
 ## Stack
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
