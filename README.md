@@ -79,6 +79,8 @@ Article : [3 bugs silencieux dans un framework d'agents IA open source](https://
 - Définitions d'outils OpenAI avec `"strict": null` (format par défaut du SDK OpenAI) rejetées par `Function.from_openai` → [PR #396](https://github.com/mistralai/mistral-common/pull/396) ✅ fusionnée par les mainteneurs de Mistral AI le 21 octobre 2026
 - `Tekkenizer.id_to_byte_piece` : anciennes politiques de jetons spéciaux en entier rejetées → [issue #395](https://github.com/mistralai/mistral-common/issues/395) ✅ corrigée par les mainteneurs de Mistral AI à partir du signalement ([PR #402](https://github.com/mistralai/mistral-common/pull/402), 21 octobre 2026)
 - Images en data URL dans `ImageChunk` : signalé ([PR #397](https://github.com/mistralai/mistral-common/pull/397)) ✅ corrigé par les mainteneurs de Mistral AI ([PR #405](https://github.com/mistralai/mistral-common/pull/405), 26 octobre 2026)
+- `ChatCompletionRequest.from_openai` : `tool_choice` ou `response_format` à `null` (format OpenAI) rejetés → [PR #458](https://github.com/mistralai/mistral-common/pull/458) ✅ fusionnée par les mainteneurs de Mistral AI le 17 novembre 2026
+- Application expérimentale : erreur 500 au lieu de 400 sur une requête invalide → [PR #457](https://github.com/mistralai/mistral-common/pull/457) ⏳ en attente de revue
 - Aussi : schéma JSON vide ([PR #351](https://github.com/mistralai/mistral-common/pull/351)) ⏳ en attente de revue
 
 Article : [3 bugs silencieux dans les bibliothèques Python de Mistral AI](https://medium.com/@ZKHCHICHE/3-bugs-silencieux-dans-les-biblioth%C3%A8ques-python-de-mistral-ai-72d061df6aa7) (FR) · [Three silent bugs in Mistral AI's Python libraries](https://dev.to/zakaria_khchiche_490919ed/three-silent-bugs-in-mistral-ais-python-libraries-1gf) (EN)
