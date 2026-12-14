@@ -66,7 +66,7 @@ Article : [3 bugs silencieux dans un framework d'agents IA open source](https://
 - Ingestion texte : fichiers cp1252 en échec et accents supprimés → [issue #3004](https://github.com/ThalesGroup/fred/issues/3004) ✅ corrigée ([PR #3075](https://github.com/ThalesGroup/fred/pull/3075), 13 octobre 2026)
 - Chroma : recherche limitée à une bibliothèque sans résultats → [issue #3001](https://github.com/ThalesGroup/fred/issues/3001) ouverte
 
-**Microsoft Copilot Studio × Jev (TypeSafe)** : agents Copilot Studio qui répondent sur un grand corpus documentaire uniquement quand un passage le justifie, et qui s'abstiennent sinon. Serveur MCP + connecteur Power Platform → [copilot-studio-jev](https://github.com/Zakariakhchiche/copilot-studio-jev) · exemple proposé au dépôt officiel Microsoft : [CopilotStudioSamples PR #539](https://github.com/microsoft/CopilotStudioSamples/pull/539) (proposé, en attente de revue)
+**Microsoft Copilot Studio × Jev (TypeSafe)** : agents Copilot Studio qui répondent sur un grand corpus documentaire uniquement quand un passage le justifie, et qui s'abstiennent sinon. Serveur MCP + connecteur Power Platform → [copilot-studio-jev](https://github.com/Zakariakhchiche/copilot-studio-jev) · exemple proposé au dépôt officiel Microsoft : [CopilotStudioSamples PR #539](https://github.com/microsoft/CopilotStudioSamples/pull/539) (proposé, en attente de revue) · correctif du même dépôt : génération d'un hôte valide pour les environnements par défaut dans l'exemple `pcf-canvas-app` → [PR #563](https://github.com/microsoft/CopilotStudioSamples/pull/563) ⏳ en attente de revue
 
 **Copilot Studio : choisir les 15 extraits que l'agent lit** : recherche personnalisée via `OnKnowledgeRequested`, Azure AI Search filtré sur les droits d'accès, Jev qui ne garde que les passages qui répondent vraiment, et banc d'évaluation (recherche seule, classement sémantique natif, Jev) → [copilot-studio-knowledge-rerank](https://github.com/Zakariakhchiche/copilot-studio-knowledge-rerank)
 
@@ -82,6 +82,7 @@ Article : [3 bugs silencieux dans un framework d'agents IA open source](https://
 - `ChatCompletionRequest.from_openai` : `tool_choice` ou `response_format` à `null` (format OpenAI) rejetés → [PR #458](https://github.com/mistralai/mistral-common/pull/458) ✅ fusionnée par les mainteneurs de Mistral AI le 17 novembre 2026
 - Application expérimentale : erreur 500 au lieu de 400 sur une requête invalide → [PR #457](https://github.com/mistralai/mistral-common/pull/457) ⏳ en attente de revue
 - Aussi : schéma JSON vide ([PR #351](https://github.com/mistralai/mistral-common/pull/351)) ⏳ en attente de revue
+- Cookbook officiel Mistral : notebook de vérification préalable des requêtes au format OpenAI avec mistral-common → [PR #480](https://github.com/mistralai/cookbook/pull/480) ⏳ en attente de revue
 
 Article : [3 bugs silencieux dans les bibliothèques Python de Mistral AI](https://medium.com/@ZKHCHICHE/3-bugs-silencieux-dans-les-biblioth%C3%A8ques-python-de-mistral-ai-72d061df6aa7) (FR) · [Three silent bugs in Mistral AI's Python libraries](https://dev.to/zakaria_khchiche_490919ed/three-silent-bugs-in-mistral-ais-python-libraries-1gf) (EN)
 
