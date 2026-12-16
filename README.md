@@ -88,6 +88,13 @@ Article : [3 bugs silencieux dans les bibliothèques Python de Mistral AI](https
 
 **Nace.AI · Drex** (modèles de décision open source) : le score de confiance des questions `score` n'était pas calculé de la même façon selon le runtime de Drex Max (0,48 ou 0,83 pour les mêmes probabilités), et une échelle à un seul niveau provoquait une division par zéro → [issue #16](https://github.com/nace-ai/drex-decision-models/issues/16) · [PR #17](https://github.com/nace-ai/drex-decision-models/pull/17) proposée, en attente de revue
 
+**Microsoft HVE Core** (Hypervelocity Engineering, le cadre de Microsoft pour le développement assisté par l'IA dans GitHub Copilot) : 2 correctifs proposés, en attente de revue.
+
+- Skill GitLab : la commande `pipeline-jobs` ne listait que les 20 premiers jobs d'un pipeline, un job en échec plus loin n'apparaissait pas → [PR #3702](https://github.com/microsoft/hve-core/pull/3702) ⏳ en attente de revue
+- Feuille de route : la section « Current State » décrivait encore la v1.1.0 (projet en 3.2.2) → [PR #3701](https://github.com/microsoft/hve-core/pull/3701) ⏳ en attente de revue
+
+Article : [Qu'est-ce que le Hypervelocity Engineering de Microsoft ?](https://medium.com/@ZKHCHICHE/quest-ce-que-le-hypervelocity-engineering-de-microsoft-32035b3478bd) (FR) · [What is Microsoft's Hypervelocity Engineering (HVE)?](https://dev.to/zakaria_khchiche_490919ed/what-is-microsofts-hypervelocity-engineering-hve-a-reading-of-the-repository-not-the-hype-2baa) (EN)
+
 ## Stack
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
