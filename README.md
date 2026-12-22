@@ -70,17 +70,17 @@ Article : [3 bugs silencieux dans un framework d'agents IA open source](https://
 
 **Copilot Studio : choisir les 15 extraits que l'agent lit** : recherche personnalisée via `OnKnowledgeRequested`, Azure AI Search filtré sur les droits d'accès, Jev qui ne garde que les passages qui répondent vraiment, et banc d'évaluation (recherche seule, classement sémantique natif, Jev) → [copilot-studio-knowledge-rerank](https://github.com/Zakariakhchiche/copilot-studio-knowledge-rerank)
 
-**Mistral AI** : audit de [mistral-common](https://github.com/mistralai/mistral-common) et du SDK Python [`mistralai`](https://github.com/mistralai/client-python), 3 bugs silencieux reproduits, corrigés et testés (proposés, en attente de revue) :
+**Mistral AI** : audit de [mistral-common](https://github.com/mistralai/mistral-common) et du SDK Python [`mistralai`](https://github.com/mistralai/client-python), bugs silencieux reproduits, corrigés et testés, **5 correctifs fusionnés** dans mistral-common :
 
-- Validateur : noms d'outils et identifiants d'appel terminés par un retour à la ligne acceptés → [PR #354](https://github.com/mistralai/mistral-common/pull/354) ⏳ en attente de revue
-- `create_tool_call` : paramètres optionnels `Annotated[..., Field(...)] = défaut` rendus obligatoires → [issue #632](https://github.com/mistralai/client-python/issues/632), correctif prêt
-- Sorties structurées strictes : les champs `dict[str, T]` ne peuvent plus contenir aucune clé → [issue #633](https://github.com/mistralai/client-python/issues/633), correctif prêt
+- `create_tool_call` : paramètres optionnels `Annotated[..., Field(...)] = défaut` rendus obligatoires → [issue #632](https://github.com/mistralai/client-python/issues/632) ✅ corrigée par Mistral AI dans la version 3.8.0 du SDK
+- Sorties structurées strictes : les champs `dict[str, T]` ne peuvent plus contenir aucune clé → [issue #633](https://github.com/mistralai/client-python/issues/633) ✅ corrigée par Mistral AI dans la version 3.8.0 du SDK
 - Tokenizers hors ligne : `cache_dir` ignoré quand le Hub est injoignable → [PR #349](https://github.com/mistralai/mistral-common/pull/349) ✅ fusionnée par les mainteneurs de Mistral AI
 - Définitions d'outils OpenAI avec `"strict": null` (format par défaut du SDK OpenAI) rejetées par `Function.from_openai` → [PR #396](https://github.com/mistralai/mistral-common/pull/396) ✅ fusionnée par les mainteneurs de Mistral AI le 21 octobre 2026
 - `Tekkenizer.id_to_byte_piece` : anciennes politiques de jetons spéciaux en entier rejetées → [issue #395](https://github.com/mistralai/mistral-common/issues/395) ✅ corrigée par les mainteneurs de Mistral AI à partir du signalement ([PR #402](https://github.com/mistralai/mistral-common/pull/402), 21 octobre 2026)
 - Images en data URL dans `ImageChunk` : signalé ([PR #397](https://github.com/mistralai/mistral-common/pull/397)) ✅ corrigé par les mainteneurs de Mistral AI ([PR #405](https://github.com/mistralai/mistral-common/pull/405), 26 octobre 2026)
 - `ChatCompletionRequest.from_openai` : `tool_choice` ou `response_format` à `null` (format OpenAI) rejetés → [PR #458](https://github.com/mistralai/mistral-common/pull/458) ✅ fusionnée par les mainteneurs de Mistral AI le 17 novembre 2026
-- Application expérimentale : erreur 500 au lieu de 400 sur une requête invalide → [PR #457](https://github.com/mistralai/mistral-common/pull/457) ⏳ en attente de revue
+- Application expérimentale : erreur 500 au lieu de 400 sur une requête invalide → [PR #457](https://github.com/mistralai/mistral-common/pull/457) ✅ fusionnée par les mainteneurs de Mistral AI le 22 décembre 2026
+- Gabarits de chat v15 : résultat d'outil sans contenu refusé alors que le tokenizer l'accepte → [PR #609](https://github.com/mistralai/mistral-common/pull/609) ✅ fusionnée par les mainteneurs de Mistral AI le 22 décembre 2026
 - Schéma JSON vide `{}` traité comme une absence de schéma (la grammaire acceptait n'importe quel texte) → [PR #604](https://github.com/mistralai/mistral-common/pull/604) ✅ fusionnée le 21 décembre 2026 ; le mainteneur de Mistral AI a repris ma [PR #351](https://github.com/mistralai/mistral-common/pull/351) et m'a crédité comme co-auteur
 - Cookbook officiel Mistral : notebook de vérification préalable des requêtes au format OpenAI avec mistral-common → [PR #480](https://github.com/mistralai/cookbook/pull/480) ⏳ en attente de revue
 
