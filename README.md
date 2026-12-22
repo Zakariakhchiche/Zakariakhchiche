@@ -36,7 +36,7 @@ SUEZ · TotalEnergies · Groupe SNCF · La Banque Postale · Les Mousquetaires (
 
 ## Contributions open source
 
-**Microsoft Agent Framework** (dépôt plus public depuis novembre 2026 ; correctifs documentés dans les articles ci-dessous) : contributeur au framework d'agents officiel de Microsoft. Le connecteur TypeSafe (Jev) ignorait les variables de proxy (`HTTPS_PROXY`, `NO_PROXY`…) et ne pouvait pas joindre l'API derrière un proxy d'entreprise : correctif et tests sur l'en-tête réellement envoyé → PR #8984 ✅ fusionnée par l'équipe Microsoft le 6 octobre 2026
+**Microsoft Agent Framework** ([dépôt](https://github.com/microsoft/agent-framework) ; correctifs détaillés dans les articles ci-dessous) : contributeur au framework d'agents officiel de Microsoft. Le connecteur TypeSafe (Jev) ignorait les variables de proxy (`HTTPS_PROXY`, `NO_PROXY`…) et ne pouvait pas joindre l'API derrière un proxy d'entreprise : correctif et tests sur l'en-tête réellement envoyé → PR #8984 ✅ fusionnée par l'équipe Microsoft le 6 octobre 2026
 
 Deuxième correctif : en mode non streamé, les agents Azure AI Foundry perdaient la demande de consentement OAuth des outils (l'utilisateur ne recevait jamais le lien d'autorisation) → PR #8976 ✅ fusionnée par l'équipe Microsoft le 13 octobre 2026
 
@@ -81,7 +81,7 @@ Article : [3 bugs silencieux dans un framework d'agents IA open source](https://
 - Images en data URL dans `ImageChunk` : signalé ([PR #397](https://github.com/mistralai/mistral-common/pull/397)) ✅ corrigé par les mainteneurs de Mistral AI ([PR #405](https://github.com/mistralai/mistral-common/pull/405), 26 octobre 2026)
 - `ChatCompletionRequest.from_openai` : `tool_choice` ou `response_format` à `null` (format OpenAI) rejetés → [PR #458](https://github.com/mistralai/mistral-common/pull/458) ✅ fusionnée par les mainteneurs de Mistral AI le 17 novembre 2026
 - Application expérimentale : erreur 500 au lieu de 400 sur une requête invalide → [PR #457](https://github.com/mistralai/mistral-common/pull/457) ⏳ en attente de revue
-- Aussi : schéma JSON vide ([PR #351](https://github.com/mistralai/mistral-common/pull/351)) ⏳ en attente de revue
+- Schéma JSON vide `{}` traité comme une absence de schéma (la grammaire acceptait n'importe quel texte) → [PR #604](https://github.com/mistralai/mistral-common/pull/604) ✅ fusionnée le 21 décembre 2026 ; le mainteneur de Mistral AI a repris ma [PR #351](https://github.com/mistralai/mistral-common/pull/351) et m'a crédité comme co-auteur
 - Cookbook officiel Mistral : notebook de vérification préalable des requêtes au format OpenAI avec mistral-common → [PR #480](https://github.com/mistralai/cookbook/pull/480) ⏳ en attente de revue
 
 Article : [3 bugs silencieux dans les bibliothèques Python de Mistral AI](https://medium.com/@ZKHCHICHE/3-bugs-silencieux-dans-les-biblioth%C3%A8ques-python-de-mistral-ai-72d061df6aa7) (FR) · [Three silent bugs in Mistral AI's Python libraries](https://dev.to/zakaria_khchiche_490919ed/three-silent-bugs-in-mistral-ais-python-libraries-1gf) (EN)
